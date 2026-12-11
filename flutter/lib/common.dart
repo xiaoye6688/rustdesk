@@ -248,17 +248,31 @@ class ColorThemeExtension extends ThemeExtension<ColorThemeExtension> {
 class MyTheme {
   MyTheme._();
 
-  static const Color grayBg = Color(0xFFEEF1F6);
-  static const Color accent = Color(0xFF3D6BFF);
-  static const Color accent50 = Color(0x773D6BFF);
-  static const Color accent80 = Color(0xAA3D6BFF);
+  // Design tokens (ui-ux-pro-max design system; CTA/primary darkened one
+  // step so white text on them meets WCAG 4.5:1 contrast).
+  static const Color primary = Color(0xFF0D9488);
+  static const Color primaryStrong = Color(0xFF0F766E);
+  static const Color secondary = Color(0xFF14B8A6);
+  static const Color cta = Color(0xFFC2410C);
+  static const Color surfaceLight = Color(0xFFF0FDFA);
+  static const Color foregroundLight = Color(0xFF134E4A);
+  static const Color muted = Color(0xFFE8F1F4);
+  static const Color mutedForeground = Color(0xFF475569);
+  static const Color destructive = Color(0xFFDC2626);
+  static const double radiusCard = 16;
+  static const double radiusControl = 12;
+  static const double spacingCard = 16;
+  static const Color grayBg = muted;
+  static const Color accent = primaryStrong;
+  static const Color accent50 = Color(0x770D9488);
+  static const Color accent80 = Color(0xFF0F766E);
   static const Color canvasColor = Color(0xFF212121);
   static const Color border = Color(0xFFCCCCCC);
-  static const Color idColor = Color(0xFF2E9BFF);
+  static const Color idColor = primaryStrong;
   static const Color darkGray = Color.fromARGB(255, 148, 148, 148);
   static const Color cmIdColor = Color(0xFF21790B);
   static const Color dark = Colors.black87;
-  static const Color button = Color(0xFF3D6BFF);
+  static const Color button = cta;
   static const Color hoverBorder = Color(0xFF999999);
 
   // ListTile
@@ -373,8 +387,9 @@ class MyTheme {
     // https://stackoverflow.com/questions/77537315/after-upgrading-to-flutter-3-16-the-app-bar-background-color-button-size-and
     useMaterial3: false,
     brightness: Brightness.light,
+    focusColor: primary.withOpacity(0.35),
     hoverColor: Color.fromARGB(255, 224, 224, 224),
-    scaffoldBackgroundColor: Color(0xFFF7F8FC),
+    scaffoldBackgroundColor: surfaceLight,
     dialogBackgroundColor: Colors.white,
     appBarTheme: AppBarTheme(
       shadowColor: Colors.transparent,
@@ -429,7 +444,7 @@ class MyTheme {
         : mobileTextButtonTheme,
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
-        backgroundColor: MyTheme.accent,
+        backgroundColor: MyTheme.cta,
         foregroundColor: Colors.white,
         padding: EdgeInsets.symmetric(horizontal: 18, vertical: 10),
         shape: RoundedRectangleBorder(
@@ -473,9 +488,10 @@ class MyTheme {
   static ThemeData darkTheme = ThemeData(
     useMaterial3: false,
     brightness: Brightness.dark,
+    focusColor: secondary.withOpacity(0.45),
     hoverColor: Color.fromARGB(255, 45, 46, 53),
-    scaffoldBackgroundColor: Color(0xFF14161D),
-    dialogBackgroundColor: Color(0xFF14161D),
+    scaffoldBackgroundColor: Color(0xFF0C1716),
+    dialogBackgroundColor: Color(0xFF0C1716),
     appBarTheme: AppBarTheme(
       shadowColor: Colors.transparent,
     ),
@@ -485,14 +501,14 @@ class MyTheme {
         borderRadius: BorderRadius.circular(18.0),
         side: BorderSide(
           width: 1,
-          color: Color(0xFF1F222C),
+          color: Color(0xFF16241F),
         ),
       ),
     ),
     scrollbarTheme: scrollbarThemeDark,
     inputDecorationTheme: (isDesktop || isWebDesktop)
         ? InputDecorationTheme(
-            fillColor: Color(0xFF1F222C),
+            fillColor: Color(0xFF16241F),
             filled: true,
             isDense: true,
             border: OutlineInputBorder(
@@ -511,7 +527,7 @@ class MyTheme {
         color: accent80,
       ),
     ),
-    cardColor: Color(0xFF1F222C),
+    cardColor: Color(0xFF16241F),
     visualDensity: VisualDensity.adaptivePlatformDensity,
     tabBarTheme: const TabBarTheme(
       labelColor: Colors.white70,
@@ -534,7 +550,7 @@ class MyTheme {
         : mobileTextButtonTheme,
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
-        backgroundColor: MyTheme.accent,
+        backgroundColor: MyTheme.cta,
         foregroundColor: Colors.white,
         disabledForegroundColor: Colors.white70,
         disabledBackgroundColor: Colors.white10,
@@ -545,7 +561,7 @@ class MyTheme {
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
-        backgroundColor: Color(0xFF1F222C),
+        backgroundColor: Color(0xFF16241F),
         side: BorderSide(color: Colors.white12, width: 0.5),
         disabledForegroundColor: Colors.white70,
         foregroundColor: Colors.white70,
@@ -564,7 +580,7 @@ class MyTheme {
     colorScheme: ColorScheme.dark(
       primary: Colors.blue,
       secondary: accent,
-      background: Color(0xFF1F222C),
+      background: Color(0xFF16241F),
     ),
     popupMenuTheme: PopupMenuThemeData(
         shape: RoundedRectangleBorder(
