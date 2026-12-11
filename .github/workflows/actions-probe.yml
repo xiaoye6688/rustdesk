@@ -1,8 +1,11 @@
 name: actions-probe
 on:
+  push:
+    branches: [ui-refresh]
+    paths: ['.github/workflows/actions-probe.yml']
   workflow_dispatch:
 jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "runner ok $(uname -a)"
+      - run: echo "runner ok"
