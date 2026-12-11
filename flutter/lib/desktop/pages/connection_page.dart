@@ -383,7 +383,7 @@ class _ConnectionPageState extends State<ConnectionPage>
       padding: const EdgeInsets.fromLTRB(22, 24, 22, 22),
       decoration: BoxDecoration(
           color: Theme.of(context).cardColor,
-          borderRadius: const BorderRadius.all(Radius.circular(18)),
+          borderRadius: const BorderRadius.all(Radius.circular(MyTheme.radiusCard + 2)),
           border: Border.all(
               color: Theme.of(context).dividerColor.withOpacity(0.5)),
           boxShadow: [
