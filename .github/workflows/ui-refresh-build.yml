@@ -1,4 +1,5 @@
 name: UI Refresh Build (Windows + macOS)
+# ui-refresh v2: teal/orange design tokens
 
 on:
   push:
