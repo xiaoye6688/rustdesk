@@ -187,20 +187,20 @@ jobs:
         with:
           version: ${{ env.LLVM_VERSION }}
 
-      - name: Ensure unzip for flutter-action setup
-        run: Add-Content -Path $env:GITHUB_PATH -Value "C:\Program Files\Git\usr\bin" -Encoding ascii
-
-      - name: Install flutter
+      - name: Install flutter (manual, runner lacks unzip for flutter-action)
         id: flutter
-        # arm64 builds with FLUTTER_WINDOWS_ARM_VERSION (>=3.44); x64 stays on FLUTTER_VERSION.
-        # subosito only ships an x64 Windows SDK (Flutter's release manifest lists x64 only),
-        # so it installs x64 on both arches. The arm64 runner re-bootstraps Dart to arm64 in
-        # the next step.
-        uses: subosito/flutter-action@2783a3f08e1baf891508463f8c6653c258246225  # v2.12.0; https://github.com/subosito/flutter-action/issues/277
-        with:
-          channel: "stable"
-          flutter-version: ${{ matrix.job.arch == 'aarch64' && env.FLUTTER_WINDOWS_ARM_VERSION || env.FLUTTER_VERSION }}
-          architecture: x64
+        run: |
+          $dest = "C:\hostedtoolcache\windows\flutter\stable-${{ env.FLUTTER_VERSION }}-x64"
+          if (-not (Test-Path "$dest\bin\flutter.bat")) {
+            Invoke-WebRequest -Uri "https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_${{ env.FLUTTER_VERSION }}-stable.zip" -OutFile flutter.zip
+            Expand-Archive -Path flutter.zip -DestinationPath C:\flutter-extract -Force
+            New-Item -ItemType Directory -Force -Path (Split-Path $dest) | Out-Null
+            Move-Item -Force C:\flutter-extract\flutter $dest
+          }
+          Add-Content -Path $env:GITHUB_PATH -Value "$dest\bin" -Encoding ascii
+          Add-Content -Path $env:GITHUB_ENV -Value "FLUTTER_ROOT=$dest" -Encoding ascii
+          Add-Content -Path $env:GITHUB_ENV -Value "PUB_CACHE=$dest/.pub-cache" -Encoding ascii
+          & "$dest\bin\flutter.bat" --version
 
       - name: Add flutter to PATH
         run: Add-Content -Path $env:GITHUB_PATH -Value "$env:FLUTTER_ROOT\bin" -Encoding ascii
